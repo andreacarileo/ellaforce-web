@@ -14,56 +14,61 @@ const CLASS_TYPES = {
   pilates: "Pilates Fuerza",
   barre: "Barré HIIT",
   yoga: "Yoga",
+  aeroyoga: "AeroYoga",
+  pilatesReformer: "Pilates Reformer",
   ballet: "Ballet Consciente",
 };
 
 const DAYS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
 
-// Horarios. Formato: [hora, día, tipo, detalle]
-// tipo: reformer | pilates | barre | yoga | ballet
+// Horarios de enero 2027. Formato: [hora, día, tipo, detalle, quién hace la clase, término]
+// tipo: reformer | pilates | barre | yoga | aeroyoga | pilatesReformer | ballet
+// término: solo para clases que no duran 50 minutos (opcional)
 // detalle: "sup" (tren superior), "inf" (tren inferior) o un texto libre
 const SCHEDULE = [
   // ---- Mañana ----
-  ["8:00", "Lunes", "reformer", "sup"],
-  ["8:00", "Martes", "barre", ""],
-  ["8:00", "Miércoles", "reformer", "inf"],
-  ["8:00", "Jueves", "barre", ""],
-  ["8:00", "Viernes", "reformer", "sup"],
+  ["9:00", "Lunes", "aeroyoga", "", "Mitsu Mancilla"],
+  ["9:00", "Martes", "reformer", "sup", "Fran Guerra"],
+  ["9:00", "Miércoles", "aeroyoga", "", "Mitsu Mancilla"],
+  ["9:00", "Jueves", "reformer", "inf", "Esperanza"],
+  ["9:00", "Viernes", "aeroyoga", "", "Mitsu Mancilla"],
 
-  ["9:00", "Lunes", "reformer", "inf"],
-  ["9:00", "Martes", "pilates", "sup"],
-  ["9:00", "Miércoles", "reformer", "sup"],
-  ["9:00", "Jueves", "pilates", "inf"],
-  ["9:00", "Viernes", "reformer", "inf"],
+  ["10:00", "Lunes", "ballet", "Inicial", "", "11:30"],
+  ["10:00", "Martes", "reformer", "inf", "Fran Guerra"],
+  ["10:00", "Miércoles", "ballet", "Inicial", "", "11:30"],
+  ["10:00", "Jueves", "reformer", "sup", "Esperanza"],
+  ["10:00", "Viernes", "pilatesReformer", "", "Mitsu Mancilla"],
+  ["10:00", "Sábado", "reformer", "inf", "Andrea Carileo"],
 
-  ["10:00", "Lunes", "reformer", "sup"],
-  ["10:00", "Martes", "pilates", "inf"],
-  ["10:00", "Miércoles", "reformer", "inf"],
-  ["10:00", "Jueves", "pilates", "sup"],
-  ["10:00", "Viernes", "reformer", "sup"],
-  ["10:00", "Sábado", "pilates", "inf"],
+  ["11:00", "Martes", "barre", "", "Andrea Carileo"],
+  ["11:00", "Jueves", "barre", "", "Andrea Carileo"],
+  ["11:00", "Viernes", "pilatesReformer", "", "Mitsu Mancilla"],
+  ["11:00", "Sábado", "reformer", "sup", "Andrea Carileo"],
 
-  ["11:00", "Sábado", "pilates", "sup"],
-  ["12:00", "Sábado", "barre", ""],
+  ["12:00", "Lunes", "ballet", "Básico Intermedio", "", "13:30"],
+  ["12:00", "Miércoles", "ballet", "Básico Intermedio", "", "13:30"],
+  ["12:00", "Sábado", "barre", "", "Andrea Carileo"],
 
   // ---- Tarde ----
-  ["18:00", "Lunes", "pilates", "sup"],
-  ["18:00", "Martes", "reformer", "inf"],
-  ["18:00", "Miércoles", "barre", ""],
-  ["18:00", "Jueves", "pilates", "inf"],
-  ["18:00", "Viernes", "reformer", "sup"],
+  ["17:00", "Martes", "pilates", "sup", "Andrea Carileo"],
+  ["17:00", "Jueves", "pilates", "inf", "Andrea Carileo"],
+  ["17:00", "Viernes", "reformer", "inf", "Andrea Carileo"],
 
-  ["19:00", "Lunes", "barre", ""],
-  ["19:00", "Martes", "reformer", "sup"],
-  ["19:00", "Miércoles", "pilates", "inf"],
-  ["19:00", "Jueves", "barre", ""],
-  ["19:00", "Viernes", "reformer", "inf"],
+  ["18:00", "Lunes", "reformer", "sup", "Andrea Carileo"],
+  ["18:00", "Martes", "ballet", "Inicial", "", "19:30"],
+  ["18:00", "Miércoles", "reformer", "inf", "Andrea Carileo"],
+  ["18:00", "Jueves", "ballet", "Inicial", "", "19:30"],
+  ["18:00", "Viernes", "reformer", "sup", "Andrea Carileo"],
 
-  ["20:00", "Lunes", "pilates", "inf"],
-  ["20:00", "Martes", "reformer", "inf"],
-  ["20:00", "Miércoles", "pilates", "sup"],
-  ["20:00", "Jueves", "yoga", "Dolor lumbar"],
-  ["20:00", "Viernes", "reformer", "sup"],
+  ["19:00", "Lunes", "reformer", "inf", "Andrea Carileo"],
+  ["19:00", "Miércoles", "reformer", "sup", "Andrea Carileo"],
+  ["19:00", "Viernes", "reformer", "inf", "Andrea Carileo"],
+
+  ["19:30", "Martes", "ballet", "Básico Intermedio", "", "21:00"],
+  ["19:30", "Jueves", "ballet", "Básico Intermedio", "", "21:00"],
+
+  ["20:00", "Lunes", "reformer", "sup", "Andrea Carileo"],
+  ["20:00", "Miércoles", "reformer", "inf", "Andrea Carileo"],
 ];
 
 /* ========================================================= */
@@ -112,30 +117,48 @@ document.addEventListener("keydown", (e) => e.key === "Escape" && setMenu(false)
 
 // --- Horarios ---
 const timetable = document.getElementById("timetable");
-const times = [...new Set(SCHEDULE.map(([t]) => t))].sort((a, b) => toMinutes(a) - toMinutes(b));
-const find = (time, day) => SCHEDULE.find(([t, d]) => t === time && d === day);
+// Filas de la grilla: una por hora (una clase a las 19:30 se ubica en la fila de las 20:00)
+const rowHour = (t) => Math.ceil(toMinutes(t) / 60);
+const hours = [...new Set(SCHEDULE.map(([t]) => rowHour(t)))].sort((a, b) => a - b);
+const isMorning = (h) => h < 13;
 
-const slotGrid = ([, , type, detail]) => `
-  <div class="slot" data-type="${type}">
+const slotGrid = ([time, , type, detail, teacher, end], place) => `
+  <div class="slot" data-type="${type}" style="${place}">
     <strong>${CLASS_TYPES[type]}</strong>
     ${detail ? `<small>${detailText(detail)}</small>` : ""}
+    ${teacher ? `<span class="slot__who">${teacher}</span>` : ""}
+    ${end ? `<span class="slot__range">${time} – ${end}</span>` : ""}
   </div>`;
 
 // Vista de escritorio: grilla hora × día
 let grid = `<div class="tt-grid" role="table" aria-label="Horario semanal">`;
 grid += `<div></div>${DAYS.map((d) => `<div class="tt-day" role="columnheader">${d}</div>`).join("")}`;
 let band = null;
-times.forEach((time) => {
-  const current = toMinutes(time) < 13 * 60 ? "Mañana" : "Tarde";
+let row = 1;
+hours.forEach((hour) => {
+  const current = isMorning(hour) ? "Mañana" : "Tarde";
+  row += 1;
   if (current !== band) {
     band = current;
-    grid += `<div class="tt-band">${band}</div>`;
+    grid += `<div class="tt-band" style="grid-row:${row}">${band}</div>`;
+    row += 1;
   }
-  grid += `<div class="tt-time" role="rowheader">${time}</div>`;
-  grid += DAYS.map((day) => {
-    const c = find(time, day);
-    return c ? slotGrid(c) : `<div class="tt-cell" aria-hidden="true"></div>`;
-  }).join("");
+  grid += `<div class="tt-time" role="rowheader" style="grid-row:${row}">${hour}:00</div>`;
+  DAYS.forEach((day, i) => {
+    const place = (span = 1) => `grid-column:${i + 2};grid-row:${row} / span ${span}`;
+    const c = SCHEDULE.find(([t, d]) => d === day && rowHour(t) === hour);
+    if (c) {
+      // Las clases largas ocupan todas las filas que alcanzan a cubrir
+      const span = c[5]
+        ? hours.filter((h) => h >= hour && h * 60 < toMinutes(c[5]) && isMorning(h) === isMorning(hour)).length
+        : 1;
+      grid += slotGrid(c, place(span));
+      return;
+    }
+    const covered = SCHEDULE.some(([t, d, , , , end]) =>
+      d === day && end && rowHour(t) < hour && hour * 60 < toMinutes(end));
+    if (!covered) grid += `<div class="tt-cell" aria-hidden="true" style="${place()}"></div>`;
+  });
 });
 grid += `</div>`;
 
@@ -164,12 +187,13 @@ const showDay = (i) => {
     .filter(([, d]) => d === day)
     .sort((a, b) => toMinutes(a[0]) - toMinutes(b[0]));
   ttList.innerHTML = items.length
-    ? items.map(([time, , type, detail]) => `
+    ? items.map(([time, , type, detail, teacher, end]) => `
         <div class="slot" data-type="${type}">
           <time>${time}</time>
           <div>
             <strong>${CLASS_TYPES[type]}</strong>
-            ${detail ? `<small>${detailText(detail)}</small>` : ""}
+            ${detail ? `<small>${detailText(detail)}${end ? ` · a ${end}` : ""}</small>` : ""}
+            ${teacher ? `<span class="slot__who">${teacher}</span>` : ""}
           </div>
         </div>`).join("")
     : `<p class="tt-empty">No hay clases este día.</p>`;

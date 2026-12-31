@@ -21,9 +21,18 @@
   /* Disciplinas */
   --c-reformer: #24407F;
   --c-pilates: #A2805F;
-  --c-barre: #563D2D;
+  --c-barre: #8C5F66;
   --c-yoga: #6A82A1;
-  --c-ballet: #B8925A;
+  --c-ballet: #2B6480;
+  --c-pilates-reformer: #4A78A6;
+
+  /* Horario: versiones más claras de los colores de cada disciplina */
+  --h-reformer: #3F5C9E;
+  --h-pilates: #DAC5A6;
+  --h-barre: #CFA6AC;
+  --h-aeroyoga: #94AAC7;
+  --h-pilates-reformer: #C5D9EC;
+  --h-ballet: #457C94;
 
   /* Texturas (fondos cuando no hay foto) */
   --tex-sand: linear-gradient(rgba(244, 236, 225, .05), rgba(162, 128, 95, .18)), url("images/textura-arena.jpg");
@@ -262,6 +271,7 @@ em {
   font-weight: 400;
   letter-spacing: .04em;
 }
+.nav a { white-space: nowrap; }
 .nav a:not(.btn) {
   position: relative;
   padding: 4px 0;
@@ -507,7 +517,7 @@ em {
   align-items: center;
   padding: 48px 0 0;
 }
-/* Arco dorado detrás del video */
+/* Arco dorado detrás de la foto */
 .about__media::before {
   content: "";
   position: absolute;
@@ -523,66 +533,11 @@ em {
   pointer-events: none;
 }
 
-.reel {
-  position: relative;
-  width: min(100%, 360px);
-}
-.reel__fallback {
-  margin: 0 !important;
-  aspect-ratio: 9 / 16;
-  border-radius: 22px;
-  overflow: hidden;
-  background: var(--tex-water);
-  background-size: cover;
-  background-position: center;
+.about__photo {
+  width: min(100%, 380px);
+  aspect-ratio: 3 / 4;
+  border-radius: 999px 999px 22px 22px;
   box-shadow: 0 40px 70px -40px rgba(14, 28, 63, .6);
-}
-.reel__fallback a {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 18px;
-  color: var(--ivory);
-  text-align: center;
-  padding: 24px;
-}
-.reel__play {
-  width: 76px;
-  height: 76px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  border: 1px solid rgba(244, 236, 225, .7);
-  backdrop-filter: blur(6px);
-  background: rgba(244, 236, 225, .12);
-  transition: transform .4s var(--ease), background .4s;
-}
-.reel__play svg { width: 26px; height: 26px; fill: currentColor; margin-left: 4px; }
-.reel__fallback a:hover .reel__play { transform: scale(1.08); background: rgba(244, 236, 225, .25); }
-.reel__label {
-  font-size: 13px;
-  letter-spacing: .18em;
-  text-transform: uppercase;
-}
-/* Cuando Instagram carga el video */
-.reel iframe.instagram-media {
-  width: 100% !important;
-  min-width: 0 !important;
-  max-width: 100% !important;
-  aspect-ratio: auto;
-  margin: 0 auto !important;
-  border-radius: 22px !important;
-  box-shadow: 0 40px 70px -40px rgba(14, 28, 63, .6) !important;
-}
-.reel__caption {
-  margin: 22px 0 0;
-  font-family: var(--f-display);
-  font-style: italic;
-  font-size: 1.2rem;
-  color: var(--ink-soft);
-  text-align: center;
 }
 
 .about__copy > p { color: var(--ink-soft); max-width: 560px; }
@@ -606,7 +561,6 @@ em {
   overflow: hidden;
   transition: transform .5s var(--ease), box-shadow .5s var(--ease);
 }
-.class-card--wide { grid-column: span 3; }
 .class-card:hover {
   transform: translateY(-8px);
   box-shadow: 0 30px 60px -30px rgba(14, 28, 63, .35);
@@ -615,7 +569,6 @@ em {
   aspect-ratio: 1 / 1;
   transition: transform .8s var(--ease);
 }
-.class-card--wide .class-card__img { aspect-ratio: 16 / 9; }
 .class-card { position: relative; }
 .class-card__badge {
   position: absolute;
@@ -873,6 +826,86 @@ em {
 
 /* ---------- Horarios ---------- */
 
+/* ---------- Ballet Consciente ---------- */
+
+.class-card__link { align-self: flex-start; margin-bottom: 18px; }
+.ballet__lead { max-width: 720px; }
+.ballet__lead + .ballet__lead { margin-top: 14px; }
+.ballet__levels {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+.ballet__card {
+  display: flex;
+  flex-direction: column;
+  padding: 34px 30px 30px;
+  border-radius: var(--radius);
+  background: var(--bone);
+  border: 1px solid rgba(14, 28, 63, .08);
+}
+.ballet h3 {
+  font-family: var(--f-display);
+  font-size: 1.9rem;
+  font-weight: 500;
+  line-height: 1.1;
+  margin: 0 0 12px;
+}
+.ballet__card p { flex: 1; margin: 0 0 20px; font-size: .96rem; color: var(--ink-soft); }
+.ballet dl, .ballet dd { margin: 0; }
+.ballet__card dl div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  padding: 12px 0;
+  border-top: 1px solid rgba(14, 28, 63, .1);
+}
+.ballet__card dt { font-size: .95rem; color: var(--ink-soft); }
+.ballet__card dd { font-weight: 500; white-space: nowrap; }
+.ballet__card .btn { margin-top: 14px; }
+
+.seminar {
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  margin-top: 22px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--navy);
+  color: var(--ivory);
+}
+.seminar__img { min-height: 380px; }
+.seminar__body { padding: clamp(30px, 4.5vw, 60px); }
+.seminar .eyebrow { color: var(--gold-light); }
+.seminar h3 { font-size: clamp(2rem, 3.4vw, 2.8rem); }
+.seminar h3 em { color: var(--gold-light); }
+.seminar__body > p:not(.eyebrow) { color: rgba(244, 236, 225, .85); }
+.seminar__days {
+  list-style: none;
+  margin: 26px 0 18px;
+  padding: 0;
+}
+.seminar__days li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  padding: 12px 0;
+  border-top: 1px solid rgba(244, 236, 225, .18);
+}
+.seminar__days span { font-size: .95rem; color: var(--gold-light); }
+.seminar__days strong { font-family: var(--f-display); font-size: 1.4rem; font-weight: 500; line-height: 1.2; }
+.seminar__prices {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 24px 0 30px !important;
+}
+.seminar__prices dt { font-size: .9rem; color: rgba(244, 236, 225, .75); }
+.seminar__prices dd { font-size: 1.35rem; font-weight: 500; }
+
 .schedule { background: var(--bone); }
 
 .filters {
@@ -896,11 +929,13 @@ em {
   color: var(--ivory);
 }
 
-.slot[data-type="reformer"] { --accent: var(--c-reformer); }
-.slot[data-type="pilates"] { --accent: var(--c-pilates); }
-.slot[data-type="barre"] { --accent: var(--c-barre); }
-.slot[data-type="yoga"] { --accent: var(--c-yoga); }
-.slot[data-type="ballet"] { --accent: var(--c-ballet); }
+.slot[data-type="reformer"] { --accent: var(--h-reformer); }
+.slot[data-type="pilates"] { --accent: var(--h-pilates); }
+.slot[data-type="barre"] { --accent: var(--h-barre); }
+.slot[data-type="yoga"],
+.slot[data-type="aeroyoga"] { --accent: var(--h-aeroyoga); }
+.slot[data-type="pilatesReformer"] { --accent: var(--h-pilates-reformer); }
+.slot[data-type="ballet"] { --accent: var(--h-ballet); }
 
 .slot { transition: opacity .4s var(--ease), transform .4s var(--ease), filter .4s var(--ease); }
 .slot.is-dim {
@@ -970,6 +1005,8 @@ em {
   padding: 10px 8px;
   line-height: 1.25;
 }
+/* Letra azul marino sobre los colores claros */
+.tt-grid .slot:not([data-type="reformer"], [data-type="ballet"]) { color: var(--navy); }
 .tt-grid .slot strong {
   font-size: 13px;
   font-weight: 500;
@@ -979,9 +1016,14 @@ em {
   font-size: 10.5px;
   letter-spacing: .12em;
   text-transform: uppercase;
-  opacity: .85;
+  font-weight: 400;
   margin-top: 3px;
 }
+
+.slot__range { font-size: 12px; margin-top: 4px; }
+.slot__who { display: block; font-size: 12px; margin-top: 4px; }
+.tt-grid .slot span { font-weight: 400; }
+.tt-list .slot__who { font-size: 14px; margin-top: 2px; color: var(--ink-soft); }
 
 /* Vista móvil: un día a la vez */
 .tt-mobile { display: none; }
@@ -1375,11 +1417,13 @@ em {
 
 /* ---------- Responsive ---------- */
 
+@media (max-width: 1180px) {
+  .nav { gap: 18px; font-size: 13px; letter-spacing: .02em; }
+  .nav__cta { padding-inline: 20px; }
+}
+
 @media (max-width: 1080px) {
-  .class-card,
-  .class-card--wide { grid-column: span 3; }
-  .class-card:last-child { grid-column: 2 / span 4; }
-  .class-card--wide .class-card__img { aspect-ratio: 4 / 3; }
+  .class-card { grid-column: span 3; }
   .tt-grid { padding: 18px; gap: 6px; }
   .tt-grid .slot strong { font-size: 12px; }
 }
@@ -1387,13 +1431,21 @@ em {
 @media (max-width: 960px) {
   .menu-toggle { display: block; }
 
+  /* Sin desenfoque: si no, el menú abierto queda encerrado dentro del encabezado */
+  .header.is-scrolled {
+    background: rgba(244, 236, 225, .97);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
   .nav {
     position: fixed;
     inset: 0;
     z-index: 55;
     flex-direction: column;
     justify-content: center;
-    gap: 26px;
+    gap: clamp(6px, 1.8vh, 18px);
+    line-height: 1.3;
     background: var(--ivory);
     font-family: var(--f-display);
     font-size: 2rem;
@@ -1423,6 +1475,8 @@ em {
   .hero__dot { right: -8px; width: 70px; height: 70px; }
 
   .plan-grid { grid-template-columns: repeat(2, 1fr); }
+  .ballet__levels,
+  .seminar { grid-template-columns: 1fr; }
   .gallery__grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 260px; }
 
   /* Horarios: vista por día */
@@ -1445,9 +1499,7 @@ em {
   .hero__facts strong { font-size: 1.35rem; }
   .hero__facts span { font-size: 10.5px; }
 
-  .class-card,
-  .class-card--wide,
-  .class-card:last-child { grid-column: 1 / -1; }
+  .class-card { grid-column: 1 / -1; }
 
   .plan-grid { grid-template-columns: 1fr; }
   .founder__media { width: min(100%, 340px); padding: 16px 16px 0 0; }
@@ -1457,6 +1509,9 @@ em {
   .gallery__item--big { grid-row: span 2; }
   .gallery__item figcaption { left: 10px; bottom: 10px; font-size: 9.5px; padding: 5px 10px; }
   .plan { padding: 32px 28px 28px; }
+  .seminar__prices dd { font-size: 1.1rem; }
+  .seminar .btn { width: 100%; }
+  .seminar__days li { flex-direction: column; }
 
   .tt-tab { font-size: 12px; letter-spacing: 0; }
 
