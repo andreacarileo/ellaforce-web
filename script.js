@@ -117,10 +117,8 @@ document.addEventListener("keydown", (e) => e.key === "Escape" && setMenu(false)
 
 // --- Horarios ---
 const timetable = document.getElementById("timetable");
-// Filas de la grilla: una por hora (una clase a las 19:30 se ubica en la fila de las 20:00)
-const rowHour = (t) => Math.ceil(toMinutes(t) / 60);
-const hours = [...new Set(SCHEDULE.map(([t]) => rowHour(t)))].sort((a, b) => a - b);
-const isMorning = (h) => h < 13;
+const ROW_MIN = 10;    // minutos que representa cada fila de la grilla
+const CLASS_MIN = 50;  // duración de una clase, salvo que tenga hora de término
 
 const slotGrid = ([time, , type, detail, teacher, end], place) => `
   <div class="slot" data-type="${type}" style="${place}">
@@ -130,35 +128,27 @@ const slotGrid = ([time, , type, detail, teacher, end], place) => `
     ${end ? `<span class="slot__range">${time} – ${end}</span>` : ""}
   </div>`;
 
-// Vista de escritorio: grilla hora × día
-let grid = `<div class="tt-grid" role="table" aria-label="Horario semanal">`;
-grid += `<div></div>${DAYS.map((d) => `<div class="tt-day" role="columnheader">${d}</div>`).join("")}`;
-let band = null;
-let row = 1;
-hours.forEach((hour) => {
-  const current = isMorning(hour) ? "Mañana" : "Tarde";
-  row += 1;
-  if (current !== band) {
-    band = current;
-    grid += `<div class="tt-band" style="grid-row:${row}">${band}</div>`;
-    row += 1;
+// Vista de escritorio: grilla hora × día, con bloques proporcionales a la duración
+let grid = `<div class="tt-grid" role="group" aria-label="Horario semanal">`;
+grid += `<div class="tt-row"><div></div>${DAYS.map((d) => `<div class="tt-day">${d}</div>`).join("")}</div>`;
+[["Mañana", 0, 13 * 60], ["Tarde", 13 * 60, 24 * 60]].forEach(([band, from, to]) => {
+  const items = SCHEDULE
+    .map((c) => ({ c, start: toMinutes(c[0]), end: c[5] ? toMinutes(c[5]) : toMinutes(c[0]) + CLASS_MIN }))
+    .filter(({ start }) => start >= from && start < to);
+  if (!items.length) return;
+  const first = Math.floor(Math.min(...items.map((i) => i.start)) / 60) * 60;
+  const last = Math.max(...items.map((i) => i.end));
+  const row = (t) => Math.round((t - first) / ROW_MIN) + 1;
+
+  grid += `<div class="tt-band">${band}</div><div class="tt-row tt-block">`;
+  for (let t = first; t < last; t += 60) {
+    grid += `<div class="tt-line" style="grid-row:${row(t)}"></div>`;
+    grid += `<div class="tt-time" style="grid-row:${row(t)} / span 2">${t / 60}:00</div>`;
   }
-  grid += `<div class="tt-time" role="rowheader" style="grid-row:${row}">${hour}:00</div>`;
-  DAYS.forEach((day, i) => {
-    const place = (span = 1) => `grid-column:${i + 2};grid-row:${row} / span ${span}`;
-    const c = SCHEDULE.find(([t, d]) => d === day && rowHour(t) === hour);
-    if (c) {
-      // Las clases largas ocupan todas las filas que alcanzan a cubrir
-      const span = c[5]
-        ? hours.filter((h) => h >= hour && h * 60 < toMinutes(c[5]) && isMorning(h) === isMorning(hour)).length
-        : 1;
-      grid += slotGrid(c, place(span));
-      return;
-    }
-    const covered = SCHEDULE.some(([t, d, , , , end]) =>
-      d === day && end && rowHour(t) < hour && hour * 60 < toMinutes(end));
-    if (!covered) grid += `<div class="tt-cell" aria-hidden="true" style="${place()}"></div>`;
+  items.forEach(({ c, start, end }) => {
+    grid += slotGrid(c, `grid-column:${DAYS.indexOf(c[1]) + 2};grid-row:${row(start)} / ${row(end)}`);
   });
+  grid += `</div>`;
 });
 grid += `</div>`;
 
